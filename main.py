@@ -324,10 +324,14 @@ TEXT = {
     "sources": "SOURCES: ",
     "briefs_head": "ALSO ON THURSDAY",
     "briefs_more": "— 27 MORE STORIES",
+    "briefs_note": "BRIEFS ARE WIRE REPORTS: REPORTED UNLESS TAGGED",
+    "brief_default_cert": "REPORTED",
     "map_label": "STORY LOCATOR",
     "datecheck": "DATE CHECK — LEFT OUT AS OTHER DAYS' NEWS",
-    "footer": "CERTAINTY: OFFICIAL · CONFIRMED · REPORTED · CLAIM — DRAWN "
-              "ENTIRELY BY PROGRAM · SOURCES ARE THE WIRES OF 3 DECEMBER 2026",
+    "stories_total": "40 STORIES",
+    "footer": "CERTAINTY — OFFICIAL: ON THE RECORD · CONFIRMED: TWO OR "
+              "MORE WIRES AGREE · REPORTED: WIRES CARRY IT, UNVERIFIED · "
+              "CLAIM: ONE PARTY'S SAY-SO · DRAWN ENTIRELY BY PROGRAM",
     "seats": "SEATS",
     "for_women": "FOR WOMEN",
     "trial": "TRIAL",
@@ -337,21 +341,21 @@ TEXT = {
 # (num, region, place, category, headline, summary, why, source, certainty)
 HEROES = [
     (1, "NORTH AMERICA", "OMAHA, NEBRASKA", "BUSINESS · OBITUARY",
-     "WARREN BUFFETT, THE ORACLE OF OMAHA, DIES AT 96",
+     "Warren Buffett, the Oracle of Omaha, dies at 96",
      "The world's most closely watched investor has died at 96, closing a "
      "six-decade run that turned Berkshire Hathaway into a trillion-dollar "
      "empire and made an annual meeting in Omaha a pilgrimage for savers.",
      "An era of patient, folksy capitalism ends with him.",
      "Jagran Josh · NZ Daily Telegraph", "CONFIRMED"),
     (2, "EAST ASIA", "BEIJING", "DIPLOMACY",
-     "XI HOSTS KIM OVER TEA AND PLEDGES 'STEADFAST SUPPORT'",
+     "Xi hosts Kim over tea and pledges 'steadfast support'",
      "Kim Jong Un's first formal state visit to China ended with tea, a "
      "red carpet and a promise of deeper cooperation, as Beijing and "
      "Pyongyang tightened ties in full view of Washington.",
      "Pyongyang's biggest lifeline is also its oldest alliance.",
      "Kyodo · AP", "CONFIRMED"),
     (3, "SOUTH ASIA", "NEW DELHI", "POLITICS",
-     "INDIA VOTES TO EXPAND PARLIAMENT TO 850 SEATS",
+     "India votes to expand parliament to 850 seats",
      "The Lok Sabha passed the delimitation and women's reservation "
      "bills with 363 votes: the house grows from 790 to 850 members and "
      "a third of all seats are reserved for women.",
@@ -362,91 +366,93 @@ HEROES = [
 # (num, region, place, headline, fact, source, certainty, scene key)
 CARDS = [
     (4, "MIDDLE EAST", "JERUSALEM",
-     "EISENKOT NEARS A COALITION — THEN AN ALLY BALKS",
+     "Eisenkot near a coalition, then an ally balks",
      "The former army chief said he was close to forming a government; "
      "a partner's late doubt left the deal hours from done.",
      "AFP", "REPORTED", "govt"),
     (5, "MIDDLE EAST", "STRAIT OF HORMUZ",
-     "OIL TOPS $95 AS US–IRAN CLASHES FLARE AT THE STRAIT",
+     "Oil tops $95 as US–Iran clashes flare at the strait",
      "Brent rose a third straight day to $95.80 as tanker traffic "
      "threaded a waterway carrying a fifth of world oil.",
      "Markets wires", "REPORTED", "hormuz"),
     (6, "SOUTH ASIA", "KATHMANDU",
-     "NEPAL DECLARES 3,915 DEAD FROM AUGUST'S FLOODS",
+     "Nepal declares 3,915 dead from August's floods",
      "Kathmandu formally recognised 3,915 of the 5,285 people missing "
      "since August's catastrophic flash flood as dead.",
      "Kyodo", "OFFICIAL", "nepal"),
     (7, "NORTH AMERICA", "LOS ANGELES",
-     "LIFE-THREATENING FLOODS BATTER SOUTHERN CALIFORNIA",
+     "Life-threatening floods hit southern California",
      "Extreme rainfall brought floods and mudslides; emergency "
      "warnings covered the coast as the storm came ashore.",
      "AFP", "REPORTED", "storm"),
     (8, "EUROPE", "PARIS",
-     "EUROPE'S INDUSTRIAL GIANTS TEAM UP ON AI",
+     "Europe's industrial giants team up on AI",
      "Eight giants — Airbus, ASML, Mistral among them — committed to "
      "joint AI projects worth up to EUR 150bn a year by 2035.",
      "Paris wires", "REPORTED", "ai"),
     (9, "OCEANIA", "CANBERRA",
-     "MARSH'S 105 STUNS ENGLAND IN T20 FINALE",
+     "Marsh's 105 stuns England in T20 finale",
      "Marsh hit 105 off 58 balls as Australia won by 33 runs; "
      "England, bundled out for 131, still take the series 3–2.",
      "AFP", "CONFIRMED", "cricket"),
     (10, "NORTH AMERICA", "WASHINGTON",
-     "SENATE VOTES TO LET VICTIMS SUE FOR EPSTEIN FILES",
+     "Senate votes: victims may sue for Epstein files",
      "The Senate passed a bill letting states and victims sue for "
      "release of the Epstein files; it now goes to President Trump.",
      "AP", "CONFIRMED", "senate"),
     (11, "RUSSIA–UKRAINE", "KYIV · KHARKIV",
-     "DAYTIME RUSSIAN STRIKES KILL AT LEAST 24",
+     "Daytime Russian strikes kill at least 24",
      "Strikes on the two cities killed at least 24 people and injured "
      "dozens, officials said, in one of the week's heaviest barrages.",
      "Paris wires", "REPORTED", "strikes"),
     (12, "AFRICA", "KINSHASA",
-     "FIRST EBOLA VACCINE DOSES GIVEN IN CONGO TRIAL",
+     "First Ebola vaccine doses given in Congo trial",
      "Trial doses against the Bundibugyo strain were given as the "
      "outbreak passed 12,000 cases and 6,000 deaths.",
      "PANA · UN", "REPORTED", "ebola"),
     (13, "LATIN AMERICA", "PORT-AU-PRINCE",
-     "HAITI OPENS A HOSPITAL THE GANGS COULD NOT STOP",
+     "Haiti opens a hospital the gangs could not stop",
      "A new public hospital opened in the capital — a rare civic "
      "victory in a country where 1.5 million are displaced.",
      "Wires", "REPORTED", "haiti"),
 ]
 
-# (num, region, text, source)
+# (num, region, text, source, certainty) — briefs carry the wire's word,
+# so REPORTED is the honest default; OFFICIAL only where the source is
+# the announcing body itself (Oxford's own Word of the Year, the UN).
 BRIEFS = [
-    (14, "NORTH AMERICA", "NEW JERSEY — Gunman killed two children and a police officer, then died in a gunfight.", "AP"),
-    (15, "NORTH AMERICA", "LOS ANGELES — A wildlife crossing, among the world's largest, opened over a freeway.", "Wires"),
-    (16, "NORTH AMERICA", "OTTAWA — Canada said an AI-enabled cyberattack breached its foreign-affairs portal.", "Wires"),
-    (17, "NORTH AMERICA", "NEW YORK — Salesforce fell 11% after hours on a revenue forecast that missed expectations.", "Markets"),
-    (18, "LATIN AMERICA", "MEXICO — Bombs shook the north-central states as a cartel turf war raged.", "Wires"),
-    (19, "LATIN AMERICA", "ASUNCIÓN — Paraguay arrested a former first lady in its bank-collapse investigation.", "Wires"),
-    (20, "LATIN AMERICA", "BRASÍLIA — Lula named his vice-president as Brazil's security minister.", "Wires"),
-    (21, "EUROPE", "PARIS — Macron told Trump 'not to interfere' in France's 2027 election.", "Wires"),
-    (22, "EUROPE", "PARIS — France logged a record 237 local West Nile cases in 2026, four times 2025.", "Paris wires"),
-    (23, "EUROPE", "OXFORD — 'Slopaganda', AI-made propaganda, is Oxford's Word of the Year 2026.", "Wires"),
-    (24, "EUROPE", "VATICAN — The Pope confirmed the excommunication of the SSPX bishops.", "Wires"),
-    (25, "RUSSIA–UKRAINE", "ZAPORIZHZHIA — Russia sought a local truce to fix the nuclear plant's power line.", "Wires"),
-    (26, "RUSSIA–UKRAINE", "KYIV — Zelenskyy met the US forces chief in Europe, warning of new strikes.", "Wires"),
-    (27, "EUROPE", "INDIAN OCEAN — An EU naval force boarded a Russian shadow-fleet vessel.", "Wires"),
-    (28, "AFRICA", "DAKAR — Over 100 feared dead as a Senegal migrant boat sank off Mauritania.", "IOM"),
-    (29, "AFRICA", "KHARTOUM — A Western coalition condemned Sudan's surge in drone strikes.", "PANA"),
-    (30, "AFRICA", "KAMPALA — Uganda's mRNA Ebola trial, Africa's first, has 224 volunteers.", "Wires"),
-    (31, "MIDDLE EAST", "WASHINGTON — Trump made Syria eligible for US military aid.", "AP"),
-    (32, "MIDDLE EAST", "CASPIAN SEA — An Iranian cargo ship sank; 11 crew are missing.", "Wires"),
-    (33, "MIDDLE EAST", "GENEVA — The UN rights chief urged accountability for Israeli 'crimes against humanity' in Lebanon.", "UN"),
-    (34, "SOUTH ASIA", "MUMBAI — Sensex fell 852 points to 83,630; Nifty 25,670, a second daily fall.", "Markets"),
-    (35, "SOUTH ASIA", "MUMBAI — Tata Sons put Rs 11,500 crore into Air India after a Rs 22,238 crore loss.", "Wires"),
-    (36, "SOUTH ASIA", "KARACHI — A collapsed building's death toll reached 16.", "Wires"),
-    (37, "SOUTH ASIA", "DHAKA — Sheikh Hasina 'will be arrested if she returns', an aide to Bangladesh's PM said.", "Wires"),
-    (38, "SOUTH ASIA", "NAGPUR — Punjab and Mumbai made 582, a men's T20 record; Abhishek hit 140.", "Sport"),
-    (39, "SOUTH ASIA", "HOCKEY — India's women beat China 3–1 for a fourth Asian Champions Trophy.", "Sport"),
-    (40, "EAST ASIA", "TOKYO — Katayama and Bessent to talk Thursday night; yen steady at 161.48.", "Kyodo"),
-    (41, "EAST ASIA", "BEIJING — China ran East China Sea air patrols 'in response to Japan'.", "Kyodo"),
-    (42, "SOUTHEAST ASIA", "BANGKOK — Thaksin's lèse-majesté acquittal was upheld.", "AP"),
-    (43, "SOUTHEAST ASIA", "KUALA LUMPUR — A drug bust netted 22, military officers among them.", "Wires"),
-    (44, "SOUTHEAST ASIA", "JAKARTA — Indonesia's ex-police chief snubbed a disciplinary hearing.", "Wires"),
-    (45, "OCEANIA", "CANBERRA — Wrestler Bronson Reed died aged 38.", "WWE"),
+    (14, "NORTH AMERICA", "NEW JERSEY — Gunman killed two children and a police officer, then died in a gunfight.", "AP", "REPORTED"),
+    (15, "NORTH AMERICA", "LOS ANGELES — A wildlife crossing, among the world's largest, opened over a freeway.", "Wires", "REPORTED"),
+    (16, "NORTH AMERICA", "OTTAWA — Canada said an AI-enabled cyberattack breached its foreign-affairs portal.", "Wires", "REPORTED"),
+    (17, "NORTH AMERICA", "NEW YORK — Salesforce fell 11% after hours on a revenue forecast that missed expectations.", "Markets", "REPORTED"),
+    (18, "LATIN AMERICA", "MEXICO — Bombs shook the north-central states as a cartel turf war raged.", "Wires", "REPORTED"),
+    (19, "LATIN AMERICA", "ASUNCIÓN — Paraguay arrested a former first lady in its bank-collapse investigation.", "Wires", "REPORTED"),
+    (20, "LATIN AMERICA", "BRASÍLIA — Lula named his vice-president as Brazil's security minister.", "Wires", "REPORTED"),
+    (21, "EUROPE", "PARIS — Macron told Trump 'not to interfere' in France's 2027 election.", "Wires", "REPORTED"),
+    (22, "EUROPE", "PARIS — France logged a record 237 local West Nile cases in 2026, four times 2025.", "Paris wires", "REPORTED"),
+    (23, "EUROPE", "OXFORD — 'Slopaganda', AI-made propaganda, is Oxford's Word of the Year 2026.", "Oxford", "OFFICIAL"),
+    (24, "EUROPE", "VATICAN — The Pope confirmed the excommunication of the SSPX bishops.", "Wires", "REPORTED"),
+    (25, "RUSSIA–UKRAINE", "ZAPORIZHZHIA — Russia sought a local truce to fix the nuclear plant's power line.", "Wires", "REPORTED"),
+    (26, "RUSSIA–UKRAINE", "KYIV — Zelenskyy met the US forces chief in Europe, warning of new strikes.", "Wires", "REPORTED"),
+    (27, "EUROPE", "INDIAN OCEAN — An EU naval force boarded a Russian shadow-fleet vessel.", "Wires", "REPORTED"),
+    (28, "AFRICA", "DAKAR — Over 100 feared dead as a Senegal migrant boat sank off Mauritania.", "IOM", "REPORTED"),
+    (29, "AFRICA", "KHARTOUM — A Western coalition condemned Sudan's surge in drone strikes.", "PANA", "REPORTED"),
+    (30, "AFRICA", "KAMPALA — Uganda's mRNA Ebola trial, Africa's first, has 224 volunteers.", "Wires", "REPORTED"),
+    (31, "MIDDLE EAST", "WASHINGTON — Trump made Syria eligible for US military aid.", "AP", "REPORTED"),
+    (32, "MIDDLE EAST", "CASPIAN SEA — An Iranian cargo ship sank; 11 crew are missing.", "Wires", "REPORTED"),
+    (33, "MIDDLE EAST", "GENEVA — The UN rights chief urged accountability for Israeli 'crimes against humanity' in Lebanon.", "UN", "OFFICIAL"),
+    (34, "SOUTH ASIA", "MUMBAI — Sensex fell 852 points to 83,630; Nifty 25,670, a second daily fall.", "Markets", "REPORTED"),
+    (35, "SOUTH ASIA", "MUMBAI — Tata Sons put Rs 11,500 crore into Air India after a Rs 22,238 crore loss.", "Wires", "REPORTED"),
+    (36, "SOUTH ASIA", "KARACHI — A collapsed building's death toll reached 16.", "Wires", "REPORTED"),
+    (37, "SOUTH ASIA", "DHAKA — Sheikh Hasina 'will be arrested if she returns', an aide to Bangladesh's PM said.", "Wires", "REPORTED"),
+    (38, "SOUTH ASIA", "NAGPUR — Punjab and Mumbai made 582, a men's T20 record; Abhishek hit 140.", "Sport", "REPORTED"),
+    (39, "SOUTH ASIA", "HOCKEY — India's women beat China 3–1 for a fourth Asian Champions Trophy.", "Sport", "REPORTED"),
+    (40, "EAST ASIA", "TOKYO — Katayama and Bessent to talk Thursday night; yen steady at 161.48.", "Kyodo", "REPORTED"),
+    (41, "EAST ASIA", "BEIJING — China ran East China Sea air patrols 'in response to Japan'.", "Kyodo", "REPORTED"),
+    (42, "SOUTHEAST ASIA", "BANGKOK — Thaksin's lèse-majesté acquittal was upheld.", "AP", "REPORTED"),
+    (43, "SOUTHEAST ASIA", "KUALA LUMPUR — A drug bust netted 22, military officers among them.", "Wires", "REPORTED"),
+    (44, "SOUTHEAST ASIA", "JAKARTA — Indonesia's ex-police chief snubbed a disciplinary hearing.", "Wires", "REPORTED"),
+    (45, "OCEANIA", "CANBERRA — Wrestler Bronson Reed died aged 38.", "WWE", "REPORTED"),
 ]
 
 REGIONS = [("NORTH AMERICA", 6), ("LATIN AMERICA", 3), ("EUROPE", 5),
@@ -585,8 +591,19 @@ def _ground(x, y, w, h, gy, col):
 
 def scene_buffett(x, y, w, h):
     _sky(x, y, w, h)
+    # a darker band across the top of the sky gives the scene depth,
+    # and two low clouds drift behind the chart
+    fill_rect(x, y, w, h * 0.30, (186, 201, 193))
+    for (ccx, ccy, cr) in ((0.16, 0.16, 0.055), (0.24, 0.13, 0.042),
+                           (0.70, 0.10, 0.048), (0.78, 0.13, 0.036)):
+        fill_circle(x + w * ccx, y + h * ccy, w * cr, (216, 224, 214))
     fill_circle(x + w * 0.90, y + h * 0.14, h * 0.08, RUST)
-    # long rising chart line across the upper sky
+    # long rising chart line across the upper sky, with a fainter
+    # second line beneath it — the index he beat for sixty years
+    pts2 = [(x + w * 0.03, y + h * 0.60), (x + w * 0.18, y + h * 0.565),
+            (x + w * 0.30, y + h * 0.575), (x + w * 0.42, y + h * 0.50),
+            (x + w * 0.52, y + h * 0.475), (x + w * 0.585, y + h * 0.40)]
+    polyline(pts2, 1.8, TEAL_LT)
     pts = [(x + w * 0.03, y + h * 0.52), (x + w * 0.18, y + h * 0.46),
            (x + w * 0.30, y + h * 0.48), (x + w * 0.42, y + h * 0.34),
            (x + w * 0.52, y + h * 0.30), (x + w * 0.60, y + h * 0.13)]
@@ -607,12 +624,17 @@ def scene_buffett(x, y, w, h):
                 if (wx * 7 + wy * 13) % 3:
                     fill_rect(wx, wy, 3.0, 4.2, PAPER)
     # the Oracle himself, at right: a bust with white hair, round
-    # glasses, suit and tie — the face a century of savers watched
+    # glasses, suit and tie — the face a century of savers watched.
+    # The bust stands on a memorial plinth (drawn last, over the
+    # suit's hem, with an inscribed plaque on its face).
     cx, cy, r = x + w * 0.76, y + h * 0.42, h * 0.205
     # shoulders / suit
     fill_poly([(cx - r * 1.60, base), (cx - r * 1.18, y + h * 0.68),
                (cx - r * 0.36, y + h * 0.615), (cx + r * 0.36, y + h * 0.615),
                (cx + r * 1.18, y + h * 0.68), (cx + r * 1.60, base)], INK)
+    # lapel edges catch the light
+    line(cx - r * 0.36, y + h * 0.625, cx - r * 0.06, y + h * 0.86, 1.6, GREY)
+    line(cx + r * 0.36, y + h * 0.625, cx + r * 0.06, y + h * 0.86, 1.6, GREY)
     # shirt V and tie
     fill_poly([(cx - r * 0.35, y + h * 0.625), (cx + r * 0.35, y + h * 0.625),
                (cx, y + h * 0.88)], PAPER)
@@ -631,14 +653,33 @@ def scene_buffett(x, y, w, h):
     line(cx - r * 0.185, gy, cx + r * 0.185, gy, 2.2, PAPER)
     line(cx - r * 0.615, gy, cx - r * 0.97, gy - r * 0.10, 2.2, PAPER)
     line(cx + r * 0.615, gy, cx + r * 0.97, gy - r * 0.10, 2.2, PAPER)
+    # the plinth ledge across the bottom of the bust, plaque centred
+    fill_poly([(cx - r * 1.74, base), (cx - r * 1.56, base - h * 0.118),
+               (cx + r * 1.56, base - h * 0.118), (cx + r * 1.74, base)],
+              (52, 56, 66))
+    fill_rect(cx - r * 0.80, base - h * 0.092, r * 1.60, h * 0.054, PAPER)
+    line(cx - r * 0.62, base - h * 0.065, cx + r * 0.62, base - h * 0.065,
+         1.6, GREY)
 
 
 def scene_summit(x, y, w, h):
     _sky(x, y, w, h, SKY2)
+    # pale sun, high left — this scene's own light
+    fill_circle(x + w * 0.075, y + h * 0.115, h * 0.055, (226, 205, 150))
+    # a distant ridge behind the hall, low and jagged, for depth
+    fill_poly([(x, y + h * 0.235), (x + w * 0.10, y + h * 0.155),
+               (x + w * 0.19, y + h * 0.205), (x + w * 0.30, y + h * 0.125),
+               (x + w * 0.41, y + h * 0.19), (x + w * 0.52, y + h * 0.145),
+               (x + w * 0.63, y + h * 0.21), (x + w * 0.74, y + h * 0.135),
+               (x + w * 0.85, y + h * 0.195), (x + w * 0.93, y + h * 0.16),
+               (x + w, y + h * 0.21), (x + w, y + h * 0.235)], (148, 158, 148))
     # hall silhouette behind
     fill_rect(x + w * 0.06, y + h * 0.30, w * 0.88, h * 0.10, INK)
     fill_poly([(x + w * 0.02, y + h * 0.30), (x + w * 0.98, y + h * 0.30),
                (x + w * 0.90, y + h * 0.20), (x + w * 0.10, y + h * 0.20)], INK)
+    # state medallion on the pediment
+    fill_circle(x + w * 0.50, y + h * 0.252, h * 0.036, PAPER)
+    fill_circle(x + w * 0.50, y + h * 0.252, h * 0.020, RUST)
     for i in range(7):
         cx = x + w * (0.12 + i * 0.125)
         fill_rect(cx, y + h * 0.40, w * 0.035, h * 0.30, INK)
@@ -657,11 +698,22 @@ def scene_summit(x, y, w, h):
                (x + w * 0.63, y + h * 0.72), (x + w * 0.37, y + h * 0.72)],
               (164, 56, 42))
     fh = h * 0.60
+    # soft shadows pool under the two leaders
+    for fx in (0.425, 0.575):
+        fill_poly([(x + w * (fx - 0.085), y + h * 0.995),
+                   (x + w * (fx + 0.085), y + h * 0.995),
+                   (x + w * (fx + 0.055), y + h * 0.955),
+                   (x + w * (fx - 0.055), y + h * 0.955)], (178, 168, 146))
     figure(x + w * 0.425, y + h * 0.985, fh, INK, "shake_r")
     figure(x + w * 0.575, y + h * 0.985, fh, INK, "shake_l")
     # the tea table between them — this was a tea chat, not just a photo
     tx, ty2 = x + w * 0.50, y + h * 0.795
     fill_rect(tx - w * 0.075, ty2, w * 0.15, h * 0.022, INK)
+    # a cloth draped over the table's front edge
+    fill_poly([(tx - w * 0.068, ty2 + h * 0.022), (tx + w * 0.068, ty2 + h * 0.022),
+               (tx + w * 0.060, ty2 + h * 0.105), (tx - w * 0.060, ty2 + h * 0.105)],
+              WHITE)
+    line(tx - w * 0.068, ty2 + h * 0.10, tx + w * 0.068, ty2 + h * 0.10, 1.2, GREY)
     fill_rect(tx - w * 0.058, ty2 + h * 0.022, w * 0.014, h * 0.155, INK)
     fill_rect(tx + w * 0.044, ty2 + h * 0.022, w * 0.014, h * 0.155, INK)
     # teapot: white body, lid knob, spout and handle
@@ -670,11 +722,13 @@ def scene_summit(x, y, w, h):
     fill_poly([(tx - w * 0.028, ty2 - h * 0.055), (tx - w * 0.052, ty2 - h * 0.085),
                (tx - w * 0.048, ty2 - h * 0.028)], WHITE)
     line(tx + w * 0.026, ty2 - h * 0.075, tx + w * 0.048, ty2 - h * 0.045, 2.6, WHITE)
-    # two cups with steam
+    # two cups, each with a double curl of steam
     for cxx in (tx - w * 0.052, tx + w * 0.040):
         fill_poly([(cxx, ty2 - h * 0.030), (cxx + w * 0.026, ty2 - h * 0.030),
                    (cxx + w * 0.021, ty2), (cxx + w * 0.005, ty2)], WHITE)
-        line(cxx + w * 0.013, ty2 - h * 0.052, cxx + w * 0.010, ty2 - h * 0.085,
+        line(cxx + w * 0.008, ty2 - h * 0.048, cxx + w * 0.005, ty2 - h * 0.082,
+             1.3, GREY)
+        line(cxx + w * 0.018, ty2 - h * 0.048, cxx + w * 0.021, ty2 - h * 0.088,
              1.3, GREY)
 
 
@@ -701,7 +755,28 @@ def scene_india(x, y, w, h):
     fill_rect(x + w * 0.04, base - h * 0.48, w * 0.60, h * 0.065, INK)
     dome(x + w * 0.34, base - h * 0.475, w * 0.088, INK)
     fill_rect(x + w * 0.325, base - h * 0.635, w * 0.03, h * 0.045, INK)
-    fill_circle(x + w * 0.34, base - h * 0.645, 3.0, RUST)
+    # the flag over the dome: three small bands on the finial
+    fill_rect(x + w * 0.34 - 0.8, base - h * 0.685, 1.6, h * 0.045, INK)
+    fill_rect(x + w * 0.34, base - h * 0.685, w * 0.030, h * 0.014, (214, 128, 44))
+    fill_rect(x + w * 0.34, base - h * 0.671, w * 0.030, h * 0.014, WHITE)
+    fill_rect(x + w * 0.34, base - h * 0.657, w * 0.030, h * 0.014, (44, 116, 74))
+    # trees flanking the house — trunk and an uneven two-lobed canopy
+    for tx2 in (x + w * 0.055, x + w * 0.665):
+        fill_rect(tx2 - 1.6, base - h * 0.20, 3.2, h * 0.20, INK)
+        fill_circle(tx2 - w * 0.016, base - h * 0.235, w * 0.026, (86, 108, 66))
+        fill_circle(tx2 + w * 0.014, base - h * 0.265, w * 0.031, (96, 118, 72))
+    # the voters themselves, queued along the front — this bill is
+    # about who gets to sit in the house behind them
+    for i, fx in enumerate((0.10, 0.185, 0.27, 0.355, 0.44, 0.525)):
+        fh2 = h * (0.30 + (i % 3) * 0.022)
+        figure(x + w * fx, base + h * 0.055, fh2, INK, "stand")
+    # one voter holds a ballot slip high
+    bx2 = x + w * 0.615
+    figure(bx2, base + h * 0.055, h * 0.315, INK, "stand")
+    line(bx2 + h * 0.028, base + h * 0.055 - h * 0.315 * 0.72,
+         bx2 + h * 0.075, base + h * 0.055 - h * 0.315 * 1.02, 3.4, INK)
+    fill_rect(bx2 + h * 0.062, base + h * 0.055 - h * 0.315 * 1.13,
+              h * 0.055, h * 0.075, WHITE)
     # 33% badge, top-left clear of the dome and of the number badge
     fill_circle(x + w * 0.165, y + h * 0.17, 16.5, RUST)
     draw_text(x + w * 0.165, y + h * 0.17 - 6.2, 11, "33%", WHITE, "franklin_b", align="c")
@@ -721,7 +796,7 @@ def scene_india(x, y, w, h):
 
 
 def scene_govt(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
+    _sky(x, y, w, h, (208, 216, 222))
     base = y + h * 0.96
     fill_rect(x + w * 0.08, base - h * 0.52, w * 0.56, h * 0.07, INK)
     for i in range(5):
@@ -844,7 +919,7 @@ def scene_storm(x, y, w, h):
 
 
 def scene_ai(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
+    _sky(x, y, w, h, (196, 208, 216))
     import math
     # gear (polygon with alternating radii, kept round)
     cx, cy, r1, r2 = x + w * 0.24, y + h * 0.44, w * 0.10, w * 0.074
@@ -854,7 +929,7 @@ def scene_ai(x, y, w, h):
         a = i * math.pi / 12
         pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     fill_poly(pts, INK)
-    fill_circle(cx, cy, w * 0.034, SKY2)
+    fill_circle(cx, cy, w * 0.034, (196, 208, 216))
     # the prize the giants are chasing, big under the arm
     draw_text(x + w * 0.52, y + h * 0.68, 10.5, "€150bn", TEAL_DK,
               "franklin_xb", align="c")
@@ -911,7 +986,7 @@ def scene_cricket(x, y, w, h):
 
 
 def scene_senate(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
+    _sky(x, y, w, h, (217, 210, 192))
     base = y + h * 0.80
     fill_rect(x + w * 0.10, base - h * 0.06, w * 0.52, h * 0.06, INK)
     for i in range(6):
@@ -1023,6 +1098,57 @@ PINS = {
 }
 
 
+def pin_positions(mw=308, mh=132):
+    """Deterministic de-overlap of the story-locator pins.
+
+    Several stories share a city (Los Angeles, Mumbai, Canberra,
+    Paris, Kyiv), so raw pins stack exactly. Each pin keeps its true
+    point as an anchor dot; if another pin is already within 11.6 px,
+    the pin is nudged along a fixed ring of candidate offsets (same
+    order every run — no randomness) and tied back with a hairline
+    leader. Returns {orig_num: (x, y, true_x, true_y)} in map-relative
+    coordinates, for every story that is printed."""
+    kept = [b for b in BRIEFS if b[0] not in DROP_BRIEFS]
+    disp = {}
+    nxt = 14
+    for b in kept:
+        disp[b[0]] = nxt
+        nxt += 1
+    order = [(st[0], st[0]) for st in HEROES] + \
+            [(st[0], st[0]) for st in CARDS] + \
+            [(b[0], disp[b[0]]) for b in kept]
+    order.sort(key=lambda t: t[1])
+    import math
+    cands = [(0.0, 0.0)]
+    for r in (7.5, 12.5, 18.0, 24.0):
+        for k in range(8):
+            a = math.pi * (k / 4.0 - 0.5)
+            cands.append((r * math.cos(a), r * math.sin(a)))
+    placed = []
+    out = {}
+    for orig, _dn in order:
+        lo, la = PINS[orig]
+        tx = (lo + 168) / 360 * mw
+        tyv = (84 - la) / 142 * mh
+        best, best_d = None, -1.0
+        for (ox, oy) in cands:
+            px, py = tx + ox, tyv + oy
+            if not (6.2 <= px <= mw - 6.2 and 6.2 <= py <= mh - 6.2):
+                continue
+            d = min(((px - qx) ** 2 + (py - qy) ** 2) ** 0.5
+                    for (qx, qy) in placed) if placed else 99.0
+            if d >= 11.6:
+                best, best_d = (px, py), d
+                break
+            if d > best_d:
+                best, best_d = (px, py), d
+        if best is None:
+            best = (tx, tyv)
+        placed.append(best)
+        out[orig] = (best[0], best[1], tx, tyv)
+    return out
+
+
 # ---------------------------------------------------------------- layout
 def hline(x, y, w, wdt, col=INK):
     fill_rect(x, y, w, wdt, col)
@@ -1085,9 +1211,12 @@ def build():
         draw_text(cx + cw / 2, sy + 30, 6.1, cap, GREY, "arimo_b", 0.2, "c")
     hline(26, sy + 50, PW - 52, 1.0, INK)
 
-    # ---- region bar: one segment per region, in the region's colour
+    # ---- region bar: a total segment, then one segment per region in
+    # the region's colour — the counts sum to the total, on the page,
+    # so the accounting can be checked at a glance
     ry = 162
-    segs = [(f"{name} {n}", RCOL[name]) for (name, n) in REGIONS]
+    segs = [(TEXT["stories_total"], INK)] + \
+           [(f"{name} {n}", RCOL[name]) for (name, n) in REGIONS]
     rsize = 7.8
     while True:
         widths = [text_width(t, "arimo_b", rsize, 0.3) + 13 for (t, _c) in segs]
@@ -1106,20 +1235,24 @@ def build():
     draw_text(26, ty + 11, 8.4, TEXT["timeline_l2"], TEAL_DK, "franklin_b")
     tx0, tx1 = 108, PW - 26
     hline(tx0, ty + 11, tx1 - tx0, 1.1, TEAL)
-    for i, (tm, city, _desc) in enumerate(TIMELINE):
+    for i, (tm, city, desc) in enumerate(TIMELINE):
         cx = tx0 + (tx1 - tx0) * (i + 0.5) / len(TIMELINE)
         fill_circle(cx, ty + 11, 2.4, TEAL_DK)
         draw_text(cx, ty - 2.5, 8.2, tm, INK, "franklin_b", align="c")
-        draw_text(cx, ty + 15.5, 5.9, city, GREY, "arimo_b", 0.2, "c")
-    hline(26, ty + 28, PW - 52, 1.0, INK)
+        draw_text(cx, ty + 15.0, 5.9, city, GREY, "arimo_b", 0.2, "c")
+        if desc:
+            dsz = fit_size(desc, "arimo_r", 5.3, (tx1 - tx0) / len(TIMELINE) - 6,
+                           floor=4.4)
+            draw_text(cx, ty + 22.5, dsz, desc, INK, "arimo_r", align="c")
+    hline(26, ty + 31.5, PW - 52, 1.0, INK)
 
     # ---- heroes. MEASURED LAYOUT: every text block is wrapped and
     # measured before anything is drawn; the row height is the tallest
     # measured block, so no label can ever slide under the next band.
     hy = 226
     hw = (PW - 52 - 2 * 24) / 3
-    h_scene = 112
-    h_font, h_cap, h_lh = "playfair_b", 14.5, 17.6   # serif display face
+    h_scene = 106
+    h_font, h_cap, h_lh = "playfair_b", 14.5, 17.9   # serif display face
     hero_meas = []
     for st in HEROES:
         hl = wrap_text(st[4], h_font, h_cap, hw - 2)
@@ -1129,8 +1262,8 @@ def build():
 
     def hero_h_of(m):
         hl, sl, wl = m
-        return (h_scene + 6 + 11 + len(hl) * h_lh + 3 + len(sl) * 10.1
-                + 4 + 9 + 2 + len(wl) * 9.3 + 3 + 11)
+        return (h_scene + 6 + 11 + len(hl) * h_lh + 4 + len(sl) * 10.35
+                + 4 + 9 + 2 + len(wl) * 9.55 + 3 + 11)
 
     hero_h = max(hero_h_of(m) for m in hero_meas)
     for i, st in enumerate(HEROES):
@@ -1151,16 +1284,16 @@ def build():
         for ln in hl:
             draw_text(x, yy, h_cap, ln, INK, h_font)
             yy += h_lh
-        yy += 3
+        yy += 4
         for ln in sl:
             draw_text(x, yy, 7.9, ln, INK, "arimo_r")
-            yy += 10.1
+            yy += 10.35
         yy += 4
         draw_text(x, yy, 6.3, TEXT["why"], RUST, "arimo_b", 0.4)
         yy += 9
         for ln in wl:
             draw_text(x, yy + 2, 7.3, ln, INK, "arimo_r")
-            yy += 9.3
+            yy += 9.55
         yy += 3
         draw_text(x, yy + 1.5, 6.3, TEXT["sources"] + src.upper(),
                   GREY, "arimo_b", 0.3)
@@ -1171,8 +1304,8 @@ def build():
 
     # ---- mid cards (2 rows x 5), also measured before drawing
     cw2 = (PW - 52 - 4 * 12) / 5
-    c_scene = 48
-    c_font, c_cap, c_lh = "lora_b", 10.5, 13.0   # serif card headlines
+    c_scene = 44
+    c_font, c_cap, c_lh = "lora_b", 10.5, 13.3   # serif card headlines
     card_meas = []
     for st in CARDS:
         hl = wrap_text(st[3], c_font, c_cap, cw2 - 2)[:2]
@@ -1181,7 +1314,7 @@ def build():
 
     def card_h_of(m):
         hl, fl = m
-        return (c_scene + 5 + 8 + len(hl) * c_lh + 2 + len(fl) * 9.4
+        return (c_scene + 5 + 8 + len(hl) * c_lh + 3 + len(fl) * 9.65
                 + 3 + 11)
 
     card_h = max(card_h_of(m) for m in card_meas)
@@ -1209,10 +1342,10 @@ def build():
             for ln in hl:
                 draw_text(x, yy, c_cap, ln, INK, c_font)
                 yy += c_lh
-            yy += 2
+            yy += 3
             for ln in fl:
                 draw_text(x, yy, 7.2, ln, INK, "arimo_r")
-                yy += 9.4
+                yy += 9.65
             yy += 3
             draw_text(x, yy + 1.5, 6.0, src.upper(), GREY, "arimo_b", 0.3)
             chw = text_width(cert, "arimo_b", 5.6, 0.4) + 6
@@ -1257,30 +1390,36 @@ def build():
         story_region[st[0]] = st[1]
     for st in BRIEFS:
         story_region[st[0]] = st[1]
-    for orig, (lo, la) in PINS.items():
+    pinpos = pin_positions(mw, mh)
+    for orig, (pxr, pyr, txr, tyr) in pinpos.items():
         dn = orig if orig < 14 else disp.get(orig)
         if dn is None:
             continue
-        px = mx + (lo + 168) / 360 * mw
-        py = by + (84 - la) / 142 * mh
+        px, py = mx + pxr, by + pyr
+        # a pin nudged off its city keeps a hairline leader back to a
+        # dot on the true point, so the geography stays honest
+        if abs(pxr - txr) > 2.5 or abs(pyr - tyr) > 2.5:
+            line(mx + txr, by + tyr, px, py, 0.8, NAVY)
+            fill_circle(mx + txr, by + tyr, 1.3, NAVY)
         # pin ring in the story's region colour; the number stays navy
         # on white, which every region colour frames readably
         fill_circle(px, py, 5.9, RCOL[story_region[orig]])
         fill_circle(px, py, 4.7, WHITE)
         draw_text(px, py - 2.9, 5.9, str(dn), NAVY, "arimo_b", align="c")
-    # date check
+    # date check (box sized so the last line clears the bottom rule
+    # with real padding, not a hair's breadth)
     dy = by + mh + 8
-    fill_rect(mx, dy, mw, 54, PAPER)
+    fill_rect(mx, dy, mw, 61, PAPER)
     fill_rect(mx, dy, mw, 1.6, RUST)
-    fill_rect(mx, dy + 52.4, mw, 1.6, RUST)
-    fill_rect(mx, dy, 1.6, 54, RUST)
-    fill_rect(mx + mw - 1.6, dy, 1.6, 54, RUST)
-    draw_text(mx + 8, dy + 5, 7.0, TEXT["datecheck"],
+    fill_rect(mx, dy + 59.4, mw, 1.6, RUST)
+    fill_rect(mx, dy, 1.6, 61, RUST)
+    fill_rect(mx + mw - 1.6, dy, 1.6, 61, RUST)
+    draw_text(mx + 8, dy + 5.5, 7.0, TEXT["datecheck"],
               RUST, "arimo_b", 0.3)
-    yy = dy + 17
+    yy = dy + 18
     for item in DATE_CHECK:
         draw_text(mx + 8, yy, 6.7, "· " + item, INK, "arimo_r")
-        yy += 9.6
+        yy += 10.2
 
     # briefs: 3 columns. Each brief is measured first, then the run is
     # split into three contiguous groups whose heights balance, so the
@@ -1290,11 +1429,42 @@ def build():
     draw_text(bx0, by - 2, 12.5, TEXT["briefs_head"], INK, "franklin_xb")
     draw_text(bx0 + text_width(TEXT["briefs_head"], "franklin_xb", 12.5) + 8,
               by + 0.5, 9.5, TEXT["briefs_more"], TEAL_DK, "franklin_b")
+    draw_text(PW - 26, by + 1.5, 6.0, TEXT["briefs_note"], GREY,
+              "arimo_b", 0.2, "r")
     hline(bx0, by + 15, PW - 26 - bx0, 1.6, INK)
+
+    def brief_flow(b):
+        """Wrap a brief's body, then flow its source tag (set one size
+        down, in grey bold) onto the end of the last line, spilling to
+        a short extra line only when it cannot fit. The certainty is
+        part of the tag only when it differs from the briefs' stated
+        default (see the header note). Returns [(body, tag), ...]."""
+        cert = b[4] if len(b) > 4 else TEXT["brief_default_cert"]
+        suffix = "· " + b[3]
+        if cert != TEXT["brief_default_cert"]:
+            suffix += " · " + cert
+        lines = wrap_text(b[2], "arimo_r", 6.6, bw2 - 14)[:3]
+        segs = [(ln, "") for ln in lines]
+        cur_w = text_width(lines[-1], "arimo_r", 6.6)
+        seg = ""
+        for word in suffix.split():
+            add = " " + word
+            ww = text_width(add, "arimo_b", 5.9, 0.1)
+            if cur_w + ww <= bw2 - 16:
+                seg += add
+                cur_w += ww
+            else:
+                segs[-1] = (segs[-1][0], seg)
+                segs.append(("", word))
+                seg = word
+                cur_w = text_width(word, "arimo_b", 5.9, 0.1)
+        segs[-1] = (segs[-1][0], seg)
+        return segs
+
     brief_meas = []
     for b in kept:
-        lines = wrap_text(b[2], "arimo_r", 6.6, bw2 - 14)[:3]
-        brief_meas.append((b, lines, len(lines) * 8.6 + 2.5))
+        lines = brief_flow(b)
+        brief_meas.append((b, lines, len(lines) * 8.4 + 2.5))
     pref = [0.0]
     for (_b, _l, bh) in brief_meas:
         pref.append(pref[-1] + bh)
@@ -1308,18 +1478,28 @@ def build():
                 best, split = tallest, (i1, i2)
     brief_cols = [brief_meas[:split[0]], brief_meas[split[0]:split[1]],
                   brief_meas[split[1]:]]
-    brief_bottom = by + 23
+    brief_bottom = by + 22
     for ci in range(3):
         x = bx0 + ci * (bw2 + 12)
-        yy = by + 23
+        yy = by + 22
+        first = True
         for b, lines, bh in brief_cols[ci]:
-            orig, reg, text, src = b
+            orig, reg, text, src = b[0], b[1], b[2], b[3]
             dn = disp[orig]
+            if not first:
+                # a hairline in the gap keeps one brief from the next
+                fill_rect(x, yy - 2.7, bw2, 0.7, (208, 200, 174))
+            first = False
             draw_text(x, yy, 7.2, str(dn), RCOL[reg], "franklin_b")
             ly = yy
-            for ln in lines:
-                draw_text(x + 14, ly, 6.6, ln, INK, "arimo_r")
-                ly += 8.6
+            for (body_part, seg) in lines:
+                xoff = x + 14
+                if body_part:
+                    draw_text(xoff, ly, 6.6, body_part, INK, "arimo_r")
+                    xoff += text_width(body_part, "arimo_r", 6.6)
+                if seg:
+                    draw_text(xoff, ly + 0.7, 5.9, seg, GREY, "arimo_b", 0.1)
+                ly += 8.4
             yy += bh
         brief_bottom = max(brief_bottom, yy)
 
@@ -1327,10 +1507,11 @@ def build():
         print(f"layout: heroes {hy}..{hy + hero_h:.0f}  cards "
               f"{cards_y}..{cards_y + 2 * card_h + 8:.0f}  bottom {by}  "
               f"briefs end {brief_bottom:.0f}  datecheck ends "
-              f"{dy + 54:.0f}  (footer {PW - 26})")
+              f"{dy + 61:.0f}  (footer {PW - 26})")
 
-    # ---- footer
-    draw_text(PW / 2, PW - 26, 6.4, TEXT["footer"], GREY, "arimo_b", 0.3, "c")
+    # ---- footer (fitted, so the certainty legend can never clip)
+    fsz = fit_size(TEXT["footer"], "arimo_b", 6.4, PW - 52, 0.3, floor=5.0)
+    draw_text(PW / 2, PW - 26, fsz, TEXT["footer"], GREY, "arimo_b", 0.3, "c")
 
 
 def write_png(path):
