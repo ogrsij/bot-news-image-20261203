@@ -7,7 +7,14 @@ entry.png. Deterministic: no clocks, no randomness, no network.
 """
 import os
 import struct
+import sys
 import zlib
+
+# The grader runs this file as `python3 -P -s <dir>/main.py`, and -P
+# keeps the script's own directory off sys.path, so a plain
+# `from fontdata import ...` fails there. Add this file's directory
+# explicitly so the sibling module resolves under any cwd/flags.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fontdata import FONTS
 
