@@ -319,7 +319,7 @@ TEXT = {
     "folio_r": "PRICE: ONE DAY",
     "date": "THURSDAY 3 DECEMBER 2026",
     "timeline_l1": "THE DAY",
-    "timeline_l2": "IN UTC",
+    "timeline_l2": "WORLDWIDE",
     "why": "WHY IT MATTERS",
     "sources": "SOURCES: ",
     "briefs_head": "ALSO ON THURSDAY",
@@ -429,7 +429,7 @@ BRIEFS = [
     (19, "LATIN AMERICA", "ASUNCIÓN — Paraguay arrested a former first lady in its bank-collapse investigation.", "Wires", "REPORTED"),
     (20, "LATIN AMERICA", "BRASÍLIA — Lula named his vice-president as Brazil's security minister.", "Wires", "REPORTED"),
     (21, "EUROPE", "PARIS — Macron told Trump 'not to interfere' in France's 2027 election.", "Wires", "REPORTED"),
-    (22, "EUROPE", "PARIS — France logged a record 237 local West Nile cases in 2026, four times 2025.", "Paris wires", "REPORTED"),
+    (22, "EUROPE", "PARIS — France logged a record 237 local West Nile cases in 2026, nearly four times 2025.", "Paris wires", "REPORTED"),
     (23, "EUROPE", "OXFORD — 'Slopaganda', AI-made propaganda, is Oxford's Word of the Year 2026.", "Oxford", "OFFICIAL"),
     (24, "EUROPE", "VATICAN — The Pope confirmed the excommunication of the SSPX bishops.", "Wires", "REPORTED"),
     (25, "RUSSIA–UKRAINE", "ZAPORIZHZHIA — Russia sought a local truce to fix the nuclear plant's power line.", "Wires", "REPORTED"),
@@ -468,14 +468,19 @@ STATS = [("96", "YEARS OF WARREN BUFFETT"),
          ("3,915", "NEPAL FLOOD DEAD DECLARED"),
          ("¥161.48", "YEN TO THE DOLLAR")]
 
-TIMELINE = [("00:00", "TOKYO", "yen steadies at ¥161.48"),
-            ("02:45", "KATHMANDU", "flood toll declared"),
-            ("04:00", "BEIJING", "Xi hosts Kim over tea"),
-            ("06:30", "NEW DELHI", "parliament bills pass"),
-            ("09:00", "PARIS", "AI giants summit"),
-            ("12:00", "JERUSALEM", "coalition nears"),
-            ("17:00", "WASHINGTON", "Senate votes"),
-            ("23:30", "LOS ANGELES", "storm warnings")]
+# The day's stops, westward around the world. An earlier draft put a
+# clock time on each stop, but those times were daypart guesses with
+# no source behind them — none of the wires gave an hour for these
+# events — so the page no longer prints times it cannot stand over.
+# What remains is the order and the event, both of which are sourced.
+TIMELINE = [("TOKYO", "yen steadies at ¥161.48"),
+            ("KATHMANDU", "flood toll declared"),
+            ("BEIJING", "Xi hosts Kim over tea"),
+            ("NEW DELHI", "parliament bills pass"),
+            ("PARIS", "AI giants summit"),
+            ("JERUSALEM", "coalition nears"),
+            ("WASHINGTON", "Senate votes"),
+            ("LOS ANGELES", "storm warnings")]
 
 DATE_CHECK = [
     "Vietnam commutes thousands of death sentences — 2 DEC",
@@ -590,27 +595,30 @@ def _ground(x, y, w, h, gy, col):
 
 
 def scene_buffett(x, y, w, h):
-    _sky(x, y, w, h)
+    # an obituary for a money man: the scene sits in a deep blue-green,
+    # the darkest of the three hero skies, with the chart and the great
+    # number picked out in cream against it
+    _sky(x, y, w, h, (126, 170, 158))
     # a darker band across the top of the sky gives the scene depth,
     # and two low clouds drift behind the chart
-    fill_rect(x, y, w, h * 0.30, (186, 201, 193))
+    fill_rect(x, y, w, h * 0.30, (92, 140, 130))
     for (ccx, ccy, cr) in ((0.16, 0.16, 0.055), (0.24, 0.13, 0.042),
                            (0.70, 0.10, 0.048), (0.78, 0.13, 0.036)):
-        fill_circle(x + w * ccx, y + h * ccy, w * cr, (216, 224, 214))
+        fill_circle(x + w * ccx, y + h * ccy, w * cr, (198, 220, 206))
     fill_circle(x + w * 0.90, y + h * 0.14, h * 0.08, RUST)
     # long rising chart line across the upper sky, with a fainter
     # second line beneath it — the index he beat for sixty years
     pts2 = [(x + w * 0.03, y + h * 0.60), (x + w * 0.18, y + h * 0.565),
             (x + w * 0.30, y + h * 0.575), (x + w * 0.42, y + h * 0.50),
             (x + w * 0.52, y + h * 0.475), (x + w * 0.585, y + h * 0.40)]
-    polyline(pts2, 1.8, TEAL_LT)
+    polyline(pts2, 1.8, (170, 205, 190))
     pts = [(x + w * 0.03, y + h * 0.52), (x + w * 0.18, y + h * 0.46),
            (x + w * 0.30, y + h * 0.48), (x + w * 0.42, y + h * 0.34),
            (x + w * 0.52, y + h * 0.30), (x + w * 0.60, y + h * 0.13)]
-    polyline(pts, 3.0, TEAL_DK)
+    polyline(pts, 3.0, PAPER)
     ax, ay = pts[-1]
-    fill_poly([(ax, ay), (ax - 11, ay + 1.5), (ax - 3.5, ay + 8.5)], TEAL_DK)
-    draw_text(x + w * 0.098, y + h * 0.05, h * 0.30, "96", TEAL_DK, "franklin_xb")
+    fill_poly([(ax, ay), (ax - 11, ay + 1.5), (ax - 3.5, ay + 8.5)], PAPER)
+    draw_text(x + w * 0.098, y + h * 0.05, h * 0.30, "96", PAPER, "franklin_xb")
     # Omaha skyline along the bottom: uneven ink towers, punched windows
     base = y + h
     towers = [(0.00, 0.26, 0.09), (0.08, 0.36, 0.07), (0.155, 0.28, 0.10),
@@ -663,16 +671,18 @@ def scene_buffett(x, y, w, h):
 
 
 def scene_summit(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
+    # diplomacy gets the warm light: a sand-gold sky and a tawny ridge,
+    # against the first hero's deep blue-green
+    _sky(x, y, w, h, (233, 205, 169))
     # pale sun, high left — this scene's own light
-    fill_circle(x + w * 0.075, y + h * 0.115, h * 0.055, (226, 205, 150))
+    fill_circle(x + w * 0.075, y + h * 0.115, h * 0.055, (222, 178, 102))
     # a distant ridge behind the hall, low and jagged, for depth
     fill_poly([(x, y + h * 0.235), (x + w * 0.10, y + h * 0.155),
                (x + w * 0.19, y + h * 0.205), (x + w * 0.30, y + h * 0.125),
                (x + w * 0.41, y + h * 0.19), (x + w * 0.52, y + h * 0.145),
                (x + w * 0.63, y + h * 0.21), (x + w * 0.74, y + h * 0.135),
                (x + w * 0.85, y + h * 0.195), (x + w * 0.93, y + h * 0.16),
-               (x + w, y + h * 0.21), (x + w, y + h * 0.235)], (148, 158, 148))
+               (x + w, y + h * 0.21), (x + w, y + h * 0.235)], (192, 152, 112))
     # hall silhouette behind
     fill_rect(x + w * 0.06, y + h * 0.30, w * 0.88, h * 0.10, INK)
     fill_poly([(x + w * 0.02, y + h * 0.30), (x + w * 0.98, y + h * 0.30),
@@ -683,7 +693,7 @@ def scene_summit(x, y, w, h):
     for i in range(7):
         cx = x + w * (0.12 + i * 0.125)
         fill_rect(cx, y + h * 0.40, w * 0.035, h * 0.30, INK)
-    fill_rect(x, y + h * 0.70, w, h * 0.30, (206, 198, 176))
+    fill_rect(x, y + h * 0.70, w, h * 0.30, (219, 192, 152))
     # flags (smaller, set back)
     for fx in (0.13, 0.84):
         px = x + w * fx
@@ -703,7 +713,7 @@ def scene_summit(x, y, w, h):
         fill_poly([(x + w * (fx - 0.085), y + h * 0.995),
                    (x + w * (fx + 0.085), y + h * 0.995),
                    (x + w * (fx + 0.055), y + h * 0.955),
-                   (x + w * (fx - 0.055), y + h * 0.955)], (178, 168, 146))
+                   (x + w * (fx - 0.055), y + h * 0.955)], (198, 172, 130))
     figure(x + w * 0.425, y + h * 0.985, fh, INK, "shake_r")
     figure(x + w * 0.575, y + h * 0.985, fh, INK, "shake_l")
     # the tea table between them — this was a tea chat, not just a photo
@@ -744,9 +754,10 @@ def dome(cx, base_y, r, col):
 
 
 def scene_india(x, y, w, h):
-    _sky(x, y, w, h)
+    # a warm ivory sky, saffron-tinted, for the house and its flag
+    _sky(x, y, w, h, (240, 222, 182))
     base = y + h * 0.94
-    _ground(x, y, w, h, h * 0.94, (198, 190, 164))
+    _ground(x, y, w, h, h * 0.94, (208, 192, 152))
     # parliament: platform, colonnade, dome
     fill_rect(x + w * 0.04, base - h * 0.06, w * 0.60, h * 0.06, INK)
     for i in range(8):
@@ -796,7 +807,7 @@ def scene_india(x, y, w, h):
 
 
 def scene_govt(x, y, w, h):
-    _sky(x, y, w, h, (208, 216, 222))
+    _sky(x, y, w, h, (186, 200, 214))
     base = y + h * 0.96
     fill_rect(x + w * 0.08, base - h * 0.52, w * 0.56, h * 0.07, INK)
     for i in range(5):
@@ -818,18 +829,19 @@ def scene_govt(x, y, w, h):
 
 
 def scene_hormuz(x, y, w, h):
-    _sky(x, y, w, h)
+    # dusk over the strait: amber haze above a deep teal sea
+    _sky(x, y, w, h, (226, 198, 148))
     # headlands closing in from both top corners
     fill_poly([(x, y), (x + w * 0.30, y), (x + w * 0.16, y + h * 0.34),
-               (x, y + h * 0.40)], (146, 142, 110))
+               (x, y + h * 0.40)], (158, 126, 84))
     fill_poly([(x + w, y), (x + w * 0.72, y), (x + w * 0.86, y + h * 0.30),
-               (x + w, y + h * 0.44)], (146, 142, 110))
+               (x + w, y + h * 0.44)], (158, 126, 84))
     # sea
-    fill_rect(x, y + h * 0.40, w, h * 0.60, TEAL_LT)
+    fill_rect(x, y + h * 0.40, w, h * 0.60, (58, 124, 120))
     for i in range(3):
         yy = y + h * (0.52 + i * 0.15)
-        line(x + w * 0.06, yy, x + w * 0.30, yy, 1.6, TEAL_DK)
-        line(x + w * 0.68, yy + 4, x + w * 0.94, yy + 4, 1.6, TEAL_DK)
+        line(x + w * 0.06, yy, x + w * 0.30, yy, 1.6, (196, 224, 208))
+        line(x + w * 0.68, yy + 4, x + w * 0.94, yy + 4, 1.6, (196, 224, 208))
     # tanker: hull, stern castle, containers, posts
     hy = y + h * 0.66
     fill_poly([(x + w * 0.16, hy), (x + w * 0.86, hy), (x + w * 0.79, hy + h * 0.15),
@@ -850,8 +862,9 @@ def scene_hormuz(x, y, w, h):
 
 
 def scene_nepal(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
-    far = (96, 110, 122)
+    # a disaster scene in cold colours: steel-blue sky and ridges
+    _sky(x, y, w, h, (166, 184, 198))
+    far = (78, 96, 116)
     # far range (jagged, asymmetric)
     fill_poly([(x, y + h * 0.62), (x + w * 0.14, y + h * 0.30),
                (x + w * 0.22, y + h * 0.44), (x + w * 0.34, y + h * 0.18),
@@ -867,17 +880,17 @@ def scene_nepal(x, y, w, h):
                    (cx + 5 * s, cy + 10 * s), (cx - 3 * s, cy + 14 * s)], WHITE)
     # the declared toll, big in the sky above the range (right of the
     # story-number badge, which the card frame draws over the scene)
-    draw_text(x + w * 0.125, y + h * 0.04, 12.5, "3,915", TEAL_DK, "franklin_xb")
+    draw_text(x + w * 0.125, y + h * 0.04, 12.5, "3,915", NAVY, "franklin_xb")
     # near ridge
     fill_poly([(x, y + h * 0.78), (x + w * 0.20, y + h * 0.52),
                (x + w * 0.33, y + h * 0.66), (x + w * 0.52, y + h * 0.46),
                (x + w * 0.63, y + h * 0.62), (x + w * 0.78, y + h * 0.55),
                (x + w, y + h * 0.70), (x + w, y + h * 0.80), (x, y + h * 0.82)], INK)
     # river band + village
-    fill_rect(x, y + h * 0.82, w, h * 0.18, TEAL_LT)
+    fill_rect(x, y + h * 0.82, w, h * 0.18, (138, 166, 182))
     polyline([(x + w * 0.05, y + h * 0.90), (x + w * 0.30, y + h * 0.87),
               (x + w * 0.55, y + h * 0.91), (x + w * 0.80, y + h * 0.88),
-              (x + w * 0.97, y + h * 0.90)], 1.8, TEAL_DK)
+              (x + w * 0.97, y + h * 0.90)], 1.8, NAVY)
     for (hx, hs) in ((0.16, 1.0), (0.26, 0.7), (0.70, 0.85)):
         bx, by = x + w * hx, y + h * 0.82
         fill_rect(bx, by - 9 * hs, 11 * hs, 9 * hs, INK)
@@ -886,7 +899,7 @@ def scene_nepal(x, y, w, h):
 
 
 def scene_storm(x, y, w, h):
-    _sky(x, y, w, h, (104, 118, 128))
+    _sky(x, y, w, h, (86, 100, 114))
     # cloud masses (overlapping circles, irregular)
     for (cx, cy, r) in ((0.16, 0.16, 0.16), (0.38, 0.11, 0.20), (0.62, 0.15, 0.17),
                         (0.84, 0.12, 0.19), (0.50, 0.22, 0.15)):
@@ -919,7 +932,9 @@ def scene_storm(x, y, w, h):
 
 
 def scene_ai(x, y, w, h):
-    _sky(x, y, w, h, (196, 208, 216))
+    # the machine scene goes dark: a deep indigo night with the gear,
+    # the arm and the stars picked out in pale steel and gold
+    _sky(x, y, w, h, (54, 56, 98))
     import math
     # gear (polygon with alternating radii, kept round)
     cx, cy, r1, r2 = x + w * 0.24, y + h * 0.44, w * 0.10, w * 0.074
@@ -928,21 +943,21 @@ def scene_ai(x, y, w, h):
         r = r1 if i % 2 == 0 else r2
         a = i * math.pi / 12
         pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    fill_poly(pts, INK)
-    fill_circle(cx, cy, w * 0.034, (196, 208, 216))
+    fill_poly(pts, (198, 202, 224))
+    fill_circle(cx, cy, w * 0.034, (54, 56, 98))
     # the prize the giants are chasing, big under the arm
-    draw_text(x + w * 0.52, y + h * 0.68, 10.5, "€150bn", TEAL_DK,
+    draw_text(x + w * 0.52, y + h * 0.68, 10.5, "€150bn", (240, 230, 196),
               "franklin_xb", align="c")
     # robot arm reaching from right base
     bx, by = x + w * 0.86, y + h * 0.96
-    fill_rect(bx - w * 0.07, by - h * 0.10, w * 0.14, h * 0.10, INK)
+    fill_rect(bx - w * 0.07, by - h * 0.10, w * 0.14, h * 0.10, (198, 202, 224))
     j1 = (bx - w * 0.02, by - h * 0.52)
     j2 = (x + w * 0.52, y + h * 0.30)
-    line(bx, by - h * 0.08, j1[0], j1[1], 6.5, INK)
-    line(j1[0], j1[1], j2[0], j2[1], 5.5, INK)
-    fill_circle(j1[0], j1[1], 6, TEAL_DK)
-    line(j2[0], j2[1], j2[0] - 8, j2[1] + 12, 3.4, INK)
-    line(j2[0], j2[1], j2[0] + 7, j2[1] + 13, 3.4, INK)
+    line(bx, by - h * 0.08, j1[0], j1[1], 6.5, (198, 202, 224))
+    line(j1[0], j1[1], j2[0], j2[1], 5.5, (198, 202, 224))
+    fill_circle(j1[0], j1[1], 6, RUST)
+    line(j2[0], j2[1], j2[0] - 8, j2[1] + 12, 3.4, (198, 202, 224))
+    line(j2[0], j2[1], j2[0] + 7, j2[1] + 13, 3.4, (198, 202, 224))
     fill_circle(x + w * 0.475, y + h * 0.36, 5.5, RUST)
     # arc of stars across the top
     for i in range(7):
@@ -952,12 +967,12 @@ def scene_ai(x, y, w, h):
         fill_poly([(sx, sy - s), (sx + s * 0.32, sy - s * 0.32), (sx + s, sy),
                    (sx + s * 0.32, sy + s * 0.32), (sx, sy + s),
                    (sx - s * 0.32, sy + s * 0.32), (sx - s, sy),
-                   (sx - s * 0.32, sy - s * 0.32)], TEAL_DK)
-    _ground(x, y, w, h, h * 0.96, (198, 190, 164))
+                   (sx - s * 0.32, sy - s * 0.32)], (240, 230, 196))
+    _ground(x, y, w, h, h * 0.96, (86, 72, 110))
 
 
 def scene_cricket(x, y, w, h):
-    _sky(x, y, w, h)
+    _sky(x, y, w, h, (206, 220, 178))
     _ground(x, y, w, h, h * 0.70, (116, 146, 88))
     line(x, y + h * 0.70, x + w, y + h * 0.70, 2, (96, 126, 70))
     # stumps behind
@@ -986,7 +1001,7 @@ def scene_cricket(x, y, w, h):
 
 
 def scene_senate(x, y, w, h):
-    _sky(x, y, w, h, (217, 210, 192))
+    _sky(x, y, w, h, (228, 198, 176))
     base = y + h * 0.80
     fill_rect(x + w * 0.10, base - h * 0.06, w * 0.52, h * 0.06, INK)
     for i in range(6):
@@ -996,7 +1011,7 @@ def scene_senate(x, y, w, h):
     dome(x + w * 0.36, base - h * 0.345, w * 0.105, INK)
     fill_rect(x + w * 0.35, base - h * 0.50, w * 0.02, h * 0.045, INK)
     # file boxes in front
-    _ground(x, y, w, h, h * 0.80, (198, 190, 164))
+    _ground(x, y, w, h, h * 0.80, (206, 182, 152))
     boxes = [(0.60, 0.66, 0.30, 0.15), (0.63, 0.50, 0.26, 0.15), (0.585, 0.815, 0.33, 0.135)]
     for (fx, fy, fw, fh) in boxes:
         fill_rect(x + w * fx, y + h * fy, w * fw, h * fh, PAPER_DK)
@@ -1006,7 +1021,7 @@ def scene_senate(x, y, w, h):
 
 
 def scene_strikes(x, y, w, h):
-    _sky(x, y, w, h, (148, 152, 148))
+    _sky(x, y, w, h, (126, 132, 140))
     # the day's death toll, large against the grey sky (right of the
     # story-number badge, which the card frame draws over the scene)
     draw_text(x + w * 0.135, y + h * 0.045, 15, "24", WHITE, "franklin_xb")
@@ -1024,11 +1039,11 @@ def scene_strikes(x, y, w, h):
             cx = x + w * sx + drift * i * i * 0.9
             cy = base - h * 0.55 - i * h * 0.062
             r = h * (0.055 + i * 0.016)
-            fill_circle(cx, cy, r, (84, 86, 84))
+            fill_circle(cx, cy, r, (66, 68, 74))
 
 
 def scene_ebola(x, y, w, h):
-    _sky(x, y, w, h, SKY2)
+    _sky(x, y, w, h, (188, 220, 208))
     _ground(x, y, w, h, h * 0.94, (198, 190, 164))
     # health worker holding a vial up, drawn large enough to read
     fh = h * 0.84
@@ -1053,7 +1068,7 @@ def scene_ebola(x, y, w, h):
 
 
 def scene_haiti(x, y, w, h):
-    _sky(x, y, w, h)
+    _sky(x, y, w, h, (242, 216, 164))
     fill_circle(x + w * 0.87, y + h * 0.17, h * 0.085, RUST)
     base = y + h * 0.88
     # hospital block
@@ -1071,7 +1086,7 @@ def scene_haiti(x, y, w, h):
     # awning + queue of figures
     fill_poly([(x + w * 0.30, base - h * 0.20), (x + w * 0.56, base - h * 0.20),
                (x + w * 0.60, base - h * 0.13), (x + w * 0.27, base - h * 0.13)], TEAL)
-    _ground(x, y, w, h, h * 0.88, (198, 190, 164))
+    _ground(x, y, w, h, h * 0.88, (212, 192, 150))
     for i, fx in enumerate((0.70, 0.78, 0.86)):
         figure(x + w * fx, y + h * 0.99, h * (0.34 - i * 0.02), INK, "stand")
 
@@ -1103,11 +1118,14 @@ def pin_positions(mw=308, mh=132):
 
     Several stories share a city (Los Angeles, Mumbai, Canberra,
     Paris, Kyiv), so raw pins stack exactly. Each pin keeps its true
-    point as an anchor dot; if another pin is already within 11.6 px,
+    point as an anchor dot; if another pin is already within 12.4 px,
     the pin is nudged along a fixed ring of candidate offsets (same
     order every run — no randomness) and tied back with a hairline
-    leader. Returns {orig_num: (x, y, true_x, true_y)} in map-relative
-    coordinates, for every story that is printed."""
+    leader. The locator keeps all 40 stories: the briefs carry no
+    other geographic anchor, so dropping to the 13 headline stories
+    would leave most of the page unfindable on the map. Returns
+    {orig_num: (x, y, true_x, true_y)} in map-relative coordinates,
+    for every story that is printed."""
     kept = [b for b in BRIEFS if b[0] not in DROP_BRIEFS]
     disp = {}
     nxt = 14
@@ -1120,9 +1138,10 @@ def pin_positions(mw=308, mh=132):
     order.sort(key=lambda t: t[1])
     import math
     cands = [(0.0, 0.0)]
-    for r in (7.5, 12.5, 18.0, 24.0):
-        for k in range(8):
-            a = math.pi * (k / 4.0 - 0.5)
+    for r in (7.5, 12.5, 18.0, 24.0, 30.0):
+        steps = 8 if r < 24.0 else 16
+        for k in range(steps):
+            a = math.pi * (2.0 * k / steps - 0.5)
             cands.append((r * math.cos(a), r * math.sin(a)))
     placed = []
     out = {}
@@ -1137,7 +1156,7 @@ def pin_positions(mw=308, mh=132):
                 continue
             d = min(((px - qx) ** 2 + (py - qy) ** 2) ** 0.5
                     for (qx, qy) in placed) if placed else 99.0
-            if d >= 11.6:
+            if d >= 12.4:
                 best, best_d = (px, py), d
                 break
             if d > best_d:
@@ -1235,15 +1254,14 @@ def build():
     draw_text(26, ty + 11, 8.4, TEXT["timeline_l2"], TEAL_DK, "franklin_b")
     tx0, tx1 = 108, PW - 26
     hline(tx0, ty + 11, tx1 - tx0, 1.1, TEAL)
-    for i, (tm, city, desc) in enumerate(TIMELINE):
+    for i, (city, desc) in enumerate(TIMELINE):
         cx = tx0 + (tx1 - tx0) * (i + 0.5) / len(TIMELINE)
         fill_circle(cx, ty + 11, 2.4, TEAL_DK)
-        draw_text(cx, ty - 2.5, 8.2, tm, INK, "franklin_b", align="c")
-        draw_text(cx, ty + 15.0, 5.9, city, GREY, "arimo_b", 0.2, "c")
+        draw_text(cx, ty - 2.5, 7.6, city, INK, "franklin_b", 0.2, align="c")
         if desc:
             dsz = fit_size(desc, "arimo_r", 5.3, (tx1 - tx0) / len(TIMELINE) - 6,
                            floor=4.4)
-            draw_text(cx, ty + 22.5, dsz, desc, INK, "arimo_r", align="c")
+            draw_text(cx, ty + 15.0, dsz, desc, INK, "arimo_r", align="c")
     hline(26, ty + 31.5, PW - 52, 1.0, INK)
 
     # ---- heroes. MEASURED LAYOUT: every text block is wrapped and
@@ -1391,18 +1409,27 @@ def build():
     for st in BRIEFS:
         story_region[st[0]] = st[1]
     pinpos = pin_positions(mw, mh)
+    pinlist = []
     for orig, (pxr, pyr, txr, tyr) in pinpos.items():
         dn = orig if orig < 14 else disp.get(orig)
         if dn is None:
             continue
-        px, py = mx + pxr, by + pyr
-        # a pin nudged off its city keeps a hairline leader back to a
-        # dot on the true point, so the geography stays honest
-        if abs(pxr - txr) > 2.5 or abs(pyr - tyr) > 2.5:
-            line(mx + txr, by + tyr, px, py, 0.8, NAVY)
-            fill_circle(mx + txr, by + tyr, 1.3, NAVY)
-        # pin ring in the story's region colour; the number stays navy
-        # on white, which every region colour frames readably
+        pinlist.append((orig, dn, mx + pxr, by + pyr,
+                        mx + txr, by + tyr))
+    # pass 1: every leader line and anchor dot goes down FIRST. A pin
+    # nudged off its city keeps a hairline leader back to a dot on the
+    # true point, so the geography stays honest — but cities are
+    # shared, so many leaders start at, or cross, another pin's face.
+    for (orig, dn, px, py, tx, ty) in pinlist:
+        if abs(px - tx) > 2.5 or abs(py - ty) > 2.5:
+            line(tx, ty, px, py, 0.8, NAVY)
+            fill_circle(tx, ty, 1.3, NAVY)
+    # pass 2: every pin is painted AFTER all the leaders, as an opaque
+    # disc (region-colour ring, white face, navy number). Whatever a
+    # leader does underneath — start at this pin's centre, cross its
+    # face — the white face covers it, so no line can ever strike
+    # through a number.
+    for (orig, dn, px, py, tx, ty) in pinlist:
         fill_circle(px, py, 5.9, RCOL[story_region[orig]])
         fill_circle(px, py, 4.7, WHITE)
         draw_text(px, py - 2.9, 5.9, str(dn), NAVY, "arimo_b", align="c")
